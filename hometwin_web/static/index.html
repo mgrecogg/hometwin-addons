@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>HomeTwin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#05060F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HomeTwin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="casa.css">
+<link rel="stylesheet" href="dettaglio.css">
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div id="login" class="login" hidden>
+  <form id="login-form" class="login-card">
+    <div class="orb" aria-hidden="true"></div>
+    <h1>HomeTwin</h1>
+    <p>Inserisci il PIN della casa per continuare.</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" aria-label="PIN">
+    <button type="submit" class="primary">Entra</button>
+    <p id="login-error" class="error" role="alert"></p>
+  </form>
+</div>
+
+<div id="shell" class="shell" hidden>
+  <main id="main" class="main">
+    <header id="header" class="header"></header>
+    <div id="banner" class="banner" hidden></div>
+    <section id="view" class="view"></section>
+  </main>
+  <nav id="nav" class="tabbar" aria-label="Sezioni"></nav>
+</div>
+
+<div id="detail" class="sheet-wrap" hidden><div class="sheet" role="dialog" aria-modal="true"><div id="detail-body"></div></div></div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="icons.js"></script>
+<script src="casa.js"></script>
+<script src="app.js"></script>
+<script src="dettaglio.js"></script>
+</body>
+</html>

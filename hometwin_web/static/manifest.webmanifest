@@ -1,0 +1,11 @@
+{
+  "name": "HomeTwin",
+  "short_name": "HomeTwin",
+  "lang": "it",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05060F",
+  "theme_color": "#05060F",
+  "start_url": "./",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

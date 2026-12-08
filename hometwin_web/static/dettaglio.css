@@ -1,0 +1,94 @@
+/* Scheda di un tasto e modifica dei riquadri della Casa. */
+
+/* ---- tasti che si aprono ---- */
+[data-detail] { cursor: pointer; }
+.value small[data-key="est"] { display: inline; margin: 0 0 0 8px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+
+/* ---- scheda ---- */
+.sheet-wrap { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(3, 4, 12, .62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.sheet-wrap[hidden] { display: none; }
+body.sheet-open { overflow: hidden; }
+.sheet { width: min(760px, 100%); max-height: min(92vh, 92dvh); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0;
+  background: #101433; border: 1px solid rgba(255, 255, 255, .10); border-bottom: 0; box-shadow: 0 -18px 50px rgba(0, 0, 0, .55); }
+@media (min-width: 800px) {
+  .sheet-wrap { align-items: center; }
+  .sheet { border-radius: 26px; border-bottom: 1px solid rgba(255, 255, 255, .10); padding-bottom: 24px; }
+}
+#detail-body { display: flex; flex-direction: column; gap: 16px; }
+.sheet-head { display: flex; align-items: center; gap: 14px; }
+.sheet-head > div { flex: 1; min-width: 0; }
+.sheet-head h2 { font-size: 22px; font-weight: 700; line-height: 27px; overflow-wrap: anywhere; }
+.sheet-head p { font-size: 14px; color: var(--text-2); margin-top: 2px; }
+.sheet-close { width: 40px; height: 40px; border-radius: 50%; flex: none; font-size: 16px; color: #fff; background: rgba(255, 255, 255, .09); }
+.sheet-watts b { display: block; font-size: 40px; font-weight: 700; line-height: 46px; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; }
+.sheet-watts small { display: block; font-size: 13px; line-height: 18px; color: var(--text-2); margin-top: 2px; }
+.sheet .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.sheet .tiles > div { padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, .05); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sheet .tiles span, .sheet .tiles small { font-size: 12px; color: var(--text-2); }
+.sheet .tiles b { font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.sheet h3 { font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--text-2); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 4px; }
+.sheet h3 small { font-size: 12px; letter-spacing: .02em; text-transform: none; font-weight: 500; color: var(--text-3); text-align: right; }
+.sheet .chart-wrap { padding: 10px 8px 4px; border-radius: 16px; background: rgba(255, 255, 255, .04); }
+.sheet .chart { display: block; width: 100%; height: auto; }
+.sheet .chart .grid { stroke: rgba(255, 255, 255, .07); stroke-width: 1; }
+.sheet .chart .axis { font-size: 11px; fill: #7C83B4; font-family: inherit; }
+.sheet-wait { padding: 26px 0; text-align: center; color: var(--text-2); }
+.sheet-log { display: flex; flex-direction: column; border-radius: 16px; background: rgba(255, 255, 255, .04); padding: 4px 14px; }
+.sheet-log h4 { font-size: 12px; font-weight: 600; color: var(--text-3); padding: 12px 0 4px; text-transform: capitalize; }
+.sheet-log p { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .06); }
+.sheet-log h4 + p, .sheet-log p:first-child { border-top: 0; }
+.sheet-log p > i { width: 9px; height: 9px; border-radius: 50%; flex: none; background: #4C5178; }
+.sheet-log p.on > i { background: #34D399; box-shadow: 0 0 6px rgba(52, 211, 153, .8); }
+.sheet-log p span { flex: 1; min-width: 0; }
+.sheet-log p b { display: block; font-size: 15px; font-weight: 600; }
+.sheet-log p small { display: block; font-size: 12px; color: var(--text-2); }
+.sheet-log p em { font-style: normal; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sheet-log p.none { color: var(--text-2); font-size: 14px; }
+.sheet-more { align-self: center; padding: 12px 20px; border-radius: 14px; font-size: 14px; font-weight: 600; color: #22D3EE; background: rgba(34, 211, 238, .10); }
+.sheet-more:disabled { opacity: .5; }
+
+/* ---- modifica dei riquadri ---- */
+.edit-btn { flex: none; padding: 9px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; color: #C7CCF0; background: rgba(255, 255, 255, .08); }
+.edit-btn.on { color: #05060F; background: #22D3EE; }
+.edit-btn.ghost { background: none; color: #9AA3D0; }
+.edit-note { font-size: 13px; line-height: 18px; color: #9AA3D0; }
+.panel-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.panel { position: relative; min-width: 0; }
+body:not(.regular) .panel { grid-column: 1 / -1 !important; }
+.panel-body > * { min-width: 0; }
+.panel.sized { overflow: hidden auto; border-radius: 20px; }
+.panel.sized .panel-body { height: 100%; }
+.panel.sized .panel-body > article { min-height: 100%; }
+.panel.sized .energy-live { height: 100%; display: flex; flex-direction: column; }
+.panel.sized .el-chart { flex: 1; height: auto; min-height: 70px; }
+.panel-empty { padding: 26px 16px; text-align: center; font-size: 13px; color: #9AA3D0; }
+.panel-grid.editing .panel { outline: 1.5px dashed rgba(34, 211, 238, .55); outline-offset: 5px; border-radius: 20px; overflow: visible; }
+.panel-grid.editing .panel.sized .panel-body { overflow: hidden; border-radius: 20px; }
+.panel-grid.editing .panel-body { pointer-events: none; opacity: .8; }
+.panel-ui { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.panel-grip { pointer-events: auto; position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 12px;
+  font-size: 13px; font-weight: 700; color: #05060F; background: #22D3EE; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.panel-grip .icon { width: 13px; height: 13px; }
+.panel-grip em { font-style: normal; font-weight: 500; opacity: .7; }
+.panel-auto { pointer-events: auto; position: absolute; top: 8px; right: 8px; padding: 9px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(5, 6, 15, .85); border: 1px solid rgba(255, 255, 255, .2); }
+.panel-resize { pointer-events: auto; position: absolute; right: -9px; bottom: -9px; width: 38px; height: 38px; border-radius: 12px; background: #22D3EE; box-shadow: 0 4px 14px rgba(0, 0, 0, .45);
+  cursor: nwse-resize; touch-action: none; }
+.panel-resize::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 13px; height: 13px; border-right: 3px solid #05060F; border-bottom: 3px solid #05060F; border-radius: 0 0 3px 0; }
+.panel.dragging { z-index: 12; opacity: .92; transition: none; }
+
+/* ---- riquadro appena premuto: verde fluo ---- */
+.tile.flash, .card.entity.flash, .card.load.flash, .quick-chip.flash {
+  background: #39FF14 !important; border-color: #39FF14 !important; opacity: 1 !important;
+  box-shadow: 0 0 26px rgba(57, 255, 20, .75), 0 0 60px rgba(57, 255, 20, .35) !important; transition: none !important; }
+.tile.flash::before, .card.flash::before { opacity: 0; }
+.tile.flash h3, .tile.flash .tile-value, .tile.flash .est, .tile.flash .icon, .tile.flash .tile-power,
+.card.flash h3, .card.flash .value, .card.flash .value small, .card.flash .glyph, .card.flash .foot,
+.quick-chip.flash b, .quick-chip.flash small, .quick-chip.flash .icon { color: #04220A !important; filter: none !important; }
+.tile.flash .tile-icon, .card.flash .glyph { background: rgba(4, 34, 10, .16) !important; }
+
+/* ---- non raggiungibile: il riquadro resta, in grigio ---- */
+.tile.offline, .entity.unavailable, .load-tile.offline, .card.load.state-offline { opacity: .6; filter: grayscale(1); }
+.tile.offline .tile-value, .entity.unavailable .value, .load-tile.offline .lt-value small, .card.load.state-offline .value small { color: #8A8FA8 !important; }

@@ -1,0 +1,35 @@
+name: HomeTwin Web
+version: "1.0.0"
+slug: hometwin_web
+description: La casa di HomeTwin nel browser, servita direttamente da Home Assistant.
+url: https://github.com/mgrecogg/hometwin-addons
+# Immagine gia' costruita (multi-architettura): il dispositivo la scarica
+# soltanto. Una build su un Raspberry Pi 3 ha esaurito la memoria e riavviato HA.
+image: ghcr.io/mgrecogg/hometwin-web
+arch:
+  - aarch64
+  - amd64
+  - armv7
+startup: application
+boot: auto
+# La pagina si apre dalla barra laterale di HA, col login di HA (niente PIN).
+ingress: true
+ingress_port: 8088
+panel_icon: mdi:home-heart
+panel_title: HomeTwin
+homeassistant_api: true
+# Accesso diretto dall'iPad sulla WiFi di casa (chiede il PIN).
+ports:
+  8088/tcp: 8088
+ports_description:
+  8088/tcp: Accesso diretto dall'iPad (con PIN)
+watchdog: http://[HOST]:[PORT:8088]/api/session
+options:
+  homeId: ""
+  requestId: ""
+schema:
+  homeId: str
+  requestId: str
+  meter: str?
+  pin: str?
+  userName: str?
